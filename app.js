@@ -2,7 +2,7 @@
    데이터는 localStorage 한 곳(KEY)에 저장. 영수증 그리기는 receipt.js */
 (()=>{
 'use strict';
-const VERSION='2026.12.14-1';
+const VERSION='2026.12.14-2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -405,11 +405,11 @@ $('slReset').onclick=()=>{if(S.sleepDay)delete S.sleepDay[cur];save();$('dlgSlee
 let rcKind='day',lastBlob=null,lastHmm=null;
 // 용지: TYPE(RECEIPT/LABEL)마다 크기 목록과 마지막 선택을 따로 둠
 const SIZES={receipt:[['57','58mm'],['80','80mm'],['c','CUSTOM']],label:[['70','50×70'],['80','50×80'],['90','50×90'],['100','50×100'],['c','CUSTOM']]};
-// 영수증 프린터는 용지 양옆에 인쇄 안 되는 여백이 있음: 58mm 용지 → 인쇄 폭 52mm, 80mm → 72mm (값 '57'은 예전 저장값과 맞추려고 그대로 둠)
+// 영수증 프린터는 용지 양옆에 인쇄 안 되는 여백이 있음: 58mm 용지 → 인쇄 폭 49mm (DETONGER P1 + WePrint 기본값에 맞춤), 80mm → 72mm (값 '57'은 예전 저장값과 맞추려고 그대로 둠)
 const printW=w=>w>=70?w-8:w-9;
 function paper(){const o=S.out;
   if(o.type==='receipt'){
-    if(o.rsize==='57')return{paperW:58,wmm:52,hmm:null};
+    if(o.rsize==='57')return{paperW:58,wmm:49,hmm:null};
     if(o.rsize==='80')return{paperW:80,wmm:72,hmm:null};
     const pw=Math.max(30,Math.min(120,+o.rcw||57)),h=+o.rch;return{paperW:pw,wmm:printW(pw),hmm:h>=20?Math.min(400,h):null}}
   if(o.size==='c')return{paperW:Math.max(20,+o.cw||50),wmm:Math.max(20,+o.cw||50),hmm:Math.max(20,+o.ch||70)};
