@@ -357,3 +357,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:center;min-height:1.2em
 .tline .tlm{font-style:normal;font-size:12px;color:var(--sub);flex:none}
 .back{display:inline-flex;align-items:center;min-height:32px;font-size:13px;color:#6b6b6b;text-decoration:none;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
 .back:active,.back:hover{color:#111}
+
+/* 확대 막기: 두 번 탭 확대 없음 */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}

@@ -2,7 +2,7 @@
    데이터는 localStorage 한 곳(KEY)에 저장. 영수증 그리기는 receipt.js */
 (()=>{
 'use strict';
-const VERSION='2026.12.14-2';
+const VERSION='2026.12.22-1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -530,3 +530,7 @@ render();
     sx = null;
   }, { passive: true });
 })();
+
+// 확대 막기: iOS Safari는 viewport 설정과 상관없이 두 손가락 확대를 허용하므로 따로 막음
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
